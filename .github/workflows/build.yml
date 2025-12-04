@@ -47,3 +47,8 @@ jobs:
           client_secret: ${{ secrets.ZSCAN_CLIENT_SECRET }}
           app_file: ./app/build/outputs/apk/debug/*.apk
 
+      - name: Upload SARIF file
+        uses: github/codeql-action/upload-sarif@v3
+        with:  
+          sarif_file: app-debug_zscan.sarif
+
